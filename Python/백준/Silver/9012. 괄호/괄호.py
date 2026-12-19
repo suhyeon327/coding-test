@@ -6,17 +6,21 @@ t = int(input())
 count = 0
 
 for i in range(t):
-    vps = input()
-    count = 0
+    vps = input().strip()
+    stack = []
+    is_valid = True
 
     for s in vps:
-        if (s == '('):
-            count += 1
-        elif (s == ')'):
-            count -= 1
-            if count < 0:
+        if s == '(':
+            stack.append(s)
+        else:
+            if stack:
+                stack.pop()
+            else:
+                is_valid = False
                 break
-    if count == 0:
+
+    if is_valid and not stack:
         print("YES")
     else:
         print("NO")
