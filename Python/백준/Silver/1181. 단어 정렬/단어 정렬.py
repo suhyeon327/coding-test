@@ -8,6 +8,7 @@ li = set()
 for i in range(n):
     li.add(input().strip())
 
-li = sorted(li, key=lambda x : (len(x), x))
+li = list(li)
+li.sort(key=lambda x : (len(x), x))
 
 print(*li, sep="\n")
