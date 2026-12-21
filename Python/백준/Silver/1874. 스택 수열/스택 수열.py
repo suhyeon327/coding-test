@@ -3,33 +3,24 @@ import sys
 input = sys.stdin.readline
 
 n = int(input())
-stack = list()
-result = list()
-count = 0
+stack = []
+result = []
+count = 1
 
 for i in range(n):
     a = int(input())
-    if not stack:
-        for i in range(count + 1, a + 1):
-            count += 1
+
+    if not stack or stack[-1] < a:
+        for i in range(count, a + 1):
             stack.append(i)
             result.append("+")
-        stack.pop()
-        result.append("-")
-    elif stack[-1] > a:
-        result.append("NO")
-    elif stack[-1] != a:
-        for i in range(count + 1, a + 1):
-            count += 1
-            stack.append(i)
-            result.append("+")
+        count = a + 1
+    
+    if stack[-1] == a:
         stack.pop()
         result.append("-")
     else:
-        stack.pop()
-        result.append("-")
+        result = ["NO"]
+        break
 
-if "NO" in result:
-    print("NO")
-else:
-    print(*result, sep="\n")
+print(*result, sep="\n")
